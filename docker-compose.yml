@@ -1,0 +1,12 @@
+services:
+  stock-contest:
+    build: .
+    container_name: tmu-stock-contest
+    ports:
+      - "3001:3001"
+    environment:
+      PORT: "3001"
+      JWT_SECRET: "${JWT_SECRET:-change-this-secret-before-public-use}"
+    volumes:
+      - ./data:/app/data
+    restart: unless-stopped
